@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星空下午茶 | 擁有一段屬於自己的寧靜時光</title>
+    <style>
+        /* 全域與主題設定 */
+        :root {
+            --bg-dark: #1B1B3A;
+            --bg-purple: #2A1B4E;
+            --accent-gold: #F4C430;
+            --text-light: #E2E8F0;
+            --text-muted: #94A3B8;
+            --card-bg: rgba(74, 46, 128, 0.35);
+            --border-color: rgba(244, 196, 48, 0.3);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-purple) 60%, #3B1F60 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        /* 導覽列 */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(27, 27, 58, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000; padding: 15px 0;
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: bold; color: var(--accent-gold); text-decoration: none; }
+        .nav-links a { color: var(--text-light); text-decoration: none; margin: 0 15px; font-size: 0.95rem; }
+        .btn { display: inline-block; padding: 10px 22px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .btn-primary { background-color: var(--accent-gold); color: var(--bg-dark); }
+        .btn-outline { border: 1px solid var(--accent-gold); color: var(--accent-gold); }
+
+        /* 主視覺區（帶背景圖片） */
+        .hero {
+            position: relative;
+            padding: 140px 0 90px;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(rgba(27, 27, 58, 0.75), rgba(42, 27, 78, 0.85)), url('starlight_hero_bg.png') center/cover no-repeat;
+        }
+        .badge { display: inline-block; background: rgba(74, 46, 128, 0.6); border: 1px solid var(--border-color); color: var(--accent-gold); padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 20px; }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 20px; line-height: 1.3; }
+        .highlight { color: var(--accent-gold); }
+        .hero p { font-size: 1.1rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 20px; }
+        .hero-actions { display: flex; justify-content: center; gap: 15px; margin: 25px 0 35px; }
+        .hero-badges { display: flex; justify-content: center; gap: 25px; font-size: 0.9rem; color: var(--text-muted); border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 25px; }
+        .status-badge { display: inline-block; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; }
+        .status-badge.open { background: rgba(34, 197, 94, 0.2); border: 1px solid #22c55e; color: #4ade80; }
+        .status-badge.closed { background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #f87171; }
+
+        /* 標題與簡介 */
+        .section-title { font-size: 2rem; color: var(--accent-gold); text-align: center; margin-bottom: 15px; }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 30px; font-size: 0.95rem; }
+        .about { padding: 70px 0; background: rgba(0, 0, 0, 0.2); text-align: center; }
+        .about-text { max-width: 800px; margin: 0 auto; font-size: 1.05rem; line-height: 1.8; color: var(--text-light); }
+
+        /* 菜單卡片與圖片 */
+        .menu { padding: 80px 0; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .menu-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 18px;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .menu-card:hover { transform: translateY(-4px); border-color: var(--accent-gold); }
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .card-header h3 { font-size: 1.2rem; color: #FFF; }
+        .price { color: var(--accent-gold); font-weight: bold; font-size: 1.1rem; }
+        .card-desc { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* 空間設施 */
+        .space { padding: 80px 0; background: rgba(0, 0, 0, 0.25); }
+        .space-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 40px; align-items: center; }
+        .facility-list { list-style: none; margin-top: 20px; }
+        .facility-list li { margin-bottom: 12px; font-size: 0.95rem; color: var(--text-light); }
+        .promo-box { background: rgba(74, 46, 128, 0.4); border: 1px solid var(--border-color); padding: 30px; border-radius: 20px; }
+        .promo-box h3 { color: var(--accent-gold); margin-bottom: 15px; font-size: 1.3rem; }
+        .promo-box ul { list-style: none; }
+        .promo-box li { margin-bottom: 10px; font-size: 0.95rem; }
+
+        /* 頁尾 */
+        .footer { background: #111126; padding: 60px 0 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .footer-brand { color: var(--accent-gold); font-size: 1.3rem; margin-bottom: 15px; }
+        .copyright { text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 20px; font-size: 0.85rem; color: var(--text-muted); }
+
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 1.9rem; }
+            .space-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">✨ 星空下午茶</a>
+            <nav class="nav-links">
+                <a href="#about">品牌故事</a>
+                <a href="#menu">嚴選餐點</a>
+                <a href="#space">空間設施</a>
+                <a href="#contact">門市交通</a>
+            </nav>
+            <a href="#menu" class="btn btn-primary">探索菜單</a>
+        </div>
+    </header>
+
+    <!-- 主視覺區 (包含背景照片) -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="badge">✨ 為忙碌學生與上班族打造的寧靜避風港</div>
+            <h1>在忙碌的生活中，<br><span class="highlight">擁有一段屬於自己的寧靜時光</span></h1>
+            <p>暫時放下課業與工作負擔，走進深藍與紫交織的星空氛圍，感受放鬆與療癒的下午茶體驗。</p>
+
+            <div id="live-status" class="status-badge">即時載入營業狀態...</div>
+
+            <div class="hero-actions">
+                <a href="#menu" class="btn btn-primary">探索星空菜單</a>
+                <a href="#contact" class="btn btn-outline">門市與交通指引</a>
+            </div>
+
+            <div class="hero-badges">
+                <span>📶 免費 Wi-Fi</span>
+                <span>🔌 充電插座</span>
+                <span>🛋️ 40 席座位 (含沙發區)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌故事 -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">坐在星空下，遇見療癒的寧靜時光</h2>
+            <p class="about-text">
+                「星空下午茶」創立的初衷，是希望提供一個讓忙碌的學生與上班族能夠暫時放下課業與工作的地方。店內採用深藍色與紫色為主色調，搭配星星燈、月亮裝飾及星空投影，營造浪漫舒適的星空氛圍，讓您在享用美味餐點的同時，感受放鬆與療癒。
+            </p>
+        </div>
+    </section>
+
+    <!-- 菜單區域 (包含餐點照片) -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">菜單與價格</h2>
+            <p class="section-subtitle">選用新鮮食材製作甜點與飲品，注重餐點的口味與外觀</p>
+
+            <div class="menu-grid">
+                <!-- 特色飲品 (照片展示) -->
+                <div class="menu-card">
+                    <img src="starlight_drink.png" alt="星空氣泡飲" class="card-img">
+                    <div class="card-header">
+                        <h3>星空氣泡飲</h3>
+                        <span class="price">NT \$90</span>
+                    </div>
+                    <p class="card-desc">藍色夢幻氣泡飲，呈現宛如夜空般的視覺體驗。</p>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <h3>星空水果茶</h3>
+                        <span class="price">NT \$80</span>
+                    </div>
+                    <p class="card-desc">新鮮水果清爽酸甜，解膩又提神。</p>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <h3>拿鐵咖啡</h3>
+                        <span class="price">NT \$75</span>
+                    </div>
+                    <p class="card-desc">香濃咖啡搭配鮮奶，順口濃郁。</p>
+                </div>
+
+                <!-- 招牌甜點 (照片展示) -->
+                <div class="menu-card">
+                    <img src="starlight_dessert.png" alt="星星造型鬆餅" class="card-img">
+                    <div class="card-header">
+                        <h3>星星造型鬆餅</h3>
+                        <span class="price">NT \$120</span>
+                    </div>
+                    <p class="card-desc">現烤外酥內軟，撒上雪白糖粉與新鮮草莓。</p>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <h3>草莓鮮奶油蛋糕</h3>
+                        <span class="price">NT \$110</span>
+                    </div>
+                    <p class="card-desc">酸甜草莓搭配香甜奶油，層次豐富不膩口。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 空間與設施 -->
+    <section id="space" class="space">
+        <div class="container space-grid">
+            <div class="space-info">
+                <h2 class="section-title left-align">40 席舒適空間與設施規範</h2>
+                <p>店內共設置 40 個座位，提供雙人桌、四人桌及放鬆肌膚的沙發座位。</p>
+                <ul class="facility-list">
+                    <li><strong>📶 設施提供：</strong>免費 Wi-Fi、充電插座、涼爽冷氣及乾淨洗手間</li>
+                    <li><strong>⏱️ 用餐時間：</strong>每組用餐限時 2 小時（尖峰時段依現場狀況調整）</li>
+                    <li><strong>🤫 環境維護：</strong>店內禁止大聲喧嘩，請共同維護寧靜舒適氛圍</li>
+                </ul>
+            </div>
+            <div class="promo-box">
+                <h3>🎁 限定活動與優惠</h3>
+                <ul>
+                    <li>🍹 不定期推出當季限定特調飲品</li>
+                    <li>🎓 學生專屬優惠，為您的學習生活加油</li>
+                    <li>📸 來店參與打卡活動，即贈精選小點心</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 門市資訊 -->
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3 class="footer-brand">✨ 星空下午茶</h3>
+                <p><strong>地址：</strong>台中市星光區星空路 88 號</p>
+                <p><strong>電話：</strong>04-1234-5678</p>
+                <p><strong>Instagram：</strong>@starlight_cafe</p>
+            </div>
+            <div>
+                <h4>營業時間</h4>
+                <p>週一至週日：11:00 ～ 21:00</p>
+                <p style="color:#FFB6C1;">每週二固定公休</p>
+            </div>
+            <div>
+                <h4>交通指引</h4>
+                <p>🚌 搭乘公車至「星空下午茶站」下車，步行約 3 分鐘。</p>
+                <p>🅿️ 門市附近設有機車及汽車停車位。</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 星空下午茶 Starlight Tea House. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript 互動腳本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 判斷營業狀態
+            function checkStatus() {
+                const statusEl = document.getElementById('live-status');
+                if (!statusEl) return;
+                const now = new Date();
+                const day = now.getDay();
+                const hour = now.getHours();
+
+                if (day === 2) {
+                    statusEl.className = 'status-badge closed';
+                    statusEl.innerHTML = '🌙 今日公休（每週二固定公休）';
+                } else if (hour >= 11 && hour < 21) {
+                    statusEl.className = 'status-badge open';
+                    statusEl.innerHTML = '✨ 營業中（11:00 ～ 21:00）';
+                } else {
+                    statusEl.className = 'status-badge closed';
+                    statusEl.innerHTML = '🌙 休息中（營業時間 11:00 ～ 21:00）';
+                }
+            }
+            checkStatus();
+
+            // 生成星空閃爍粒子
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                for (let i = 0; i < 35; i++) {
+                    const star = document.createElement('div');
+                    star.style.cssText = `
+                        position: absolute;
+                        top: ${Math.random() * 100}%;
+                        left: ${Math.random() * 100}%;
+                        width: ${Math.random() * 3 + 1}px;
+                        height: ${Math.random() * 3 + 1}px;
+                        background: #F4C430;
+                        border-radius: 50%;
+                        opacity: ${Math.random() * 0.8 + 0.2};
+                        animation: twinkle ${Math.random() * 3 + 2}s infinite ease-in-out;
+                        pointer-events: none;
+                    `;
+                    hero.appendChild(star);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
